@@ -1,0 +1,6 @@
+{
+  "name": "Smart Routine Maker",
+  "description": "Academic class routine and timetable generator with constraint checking, teacher slot preferences, interactive manual overrides, and AI optimization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
