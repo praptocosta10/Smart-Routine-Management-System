@@ -1,4 +1,4 @@
-# Smart Routine Maker
+# Smart Routine Management System
 
 Academic timetable generator built with React, Vite, Express, Electron, and Oracle MySQL Server 8.4.
 
