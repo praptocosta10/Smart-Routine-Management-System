@@ -1,3 +1,4 @@
+// Backend API and MySQL database service
 import "dotenv/config";
 import express from "express";
 import path from "path";
