@@ -1,0 +1,15 @@
+
+> react-example@0.0.0 dev
+> tsx server.ts
+
+Smart Routine Maker Server running on http://127.0.0.1:3000
+[2m9:52:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/ChatWidget.tsx, /src/index.css[22m
+[2m9:55:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mproject-snapshot.tmp.json[22m
+[2m9:58:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mapp.md[22m
+[2m9:59:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mapp.md[22m
+[2m9:59:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mapp.md[22m
+[2m10:00:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mproject-snapshot.tmp.json[22m
+[2m10:02:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mproject-snapshot.tmp.json[22m
+[2m10:10:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mapp.md[22m
+[2m10:13:39 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/CoursesPanel.tsx, /src/index.css[22m
+[2m10:17:52 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mapp.md[22m

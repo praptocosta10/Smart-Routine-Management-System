@@ -1,85 +1,96 @@
-import type { CourseType, ProjectState, Room } from '../types';
-
-export type ChatPreset = 'university' | 'highschool';
-
-/** Set by the built-in command parser when no AI provider could answer. */
-export interface LocalActionMarker {
-  handledLocally?: boolean;
+/**
+ * Local/mock fallback types for the Routine Assistant chat layer.
+ *
+ * The real implementation (server/src/chat) resolves prompts through an AI
+ * provider. Until a backend is running, these types describe the small set of
+ * built-in command actions the local command parser understands.
+ */
+/**
+ * Result shape returned to an Electron preload when a chat action is resolved.
+ * Only used as a type on the optional ElectronAPI.resolveChatAction member.
+ */
+export interface ElectronChatResult {
+  success: boolean;
+  error?: string;
+  action?: ChatAction | null;
 }
 
-export type ChatAction = (
-  | { type: 'generate'; message?: string }
-  | { type: 'clearRoutine'; message?: string }
-  | { type: 'resetProject'; message?: string }
-  | { type: 'loadPreset'; preset: ChatPreset; message?: string }
-  | {
-      type: 'addRoom';
-      roomName: string;
-      roomType?: Room['type'];
-      capacity?: number;
-      message?: string;
-    }
-  | {
-      type: 'addTeacher';
-      teacherName: string;
-      teacherInitial?: string;
-      priority?: number;
-      message?: string;
-    }
-  | {
-      type: 'addBatch';
-      batchName: string;
-      studentCount?: number;
-      message?: string;
-    }
-  | {
-      type: 'addCourse';
-      courseCode: string;
-      courseTitle?: string;
-      teacherName: string;
-      roomName: string;
-      batchName: string;
-      courseType?: CourseType;
-      sessionsPerWeek?: number;
-      durationSlots?: number;
-      message?: string;
-    }
-  | { type: 'deleteCourse'; courseCode: string; message?: string }
-  | {
-      type: 'moveClass';
-      courseCode: string;
-      day: string;
-      startSlotIndex: number;
-      message?: string;
-    }
-  | { type: 'reply'; message: string }
-) &
-  LocalActionMarker;
-
-export interface ChatResult {
-  reply: string;
-  nextState?: ProjectState;
-  tab?: 'days' | 'rooms' | 'batches' | 'teachers' | 'courses' | 'routine';
-}
+export type ChatRole = 'user' | 'assistant';
 
 export interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: ChatRole;
   text: string;
   isError?: boolean;
 }
 
-export interface ChatActionRequest {
-  prompt: string;
-  projectState: ProjectState;
+export interface BaseChatAction {
+  handledLocally: boolean;
+  reply: string;
 }
 
-export interface ChatActionResponse {
-  action: ChatAction;
+export interface UnknownAction extends BaseChatAction {
+  type: 'unknown';
 }
 
-export interface ElectronChatResult {
-  success: boolean;
-  error?: string;
-  action?: ChatAction;
+export interface HelpAction extends BaseChatAction {
+  type: 'help';
 }
+
+export interface GenerateRoutineAction extends BaseChatAction {
+  type: 'generateRoutine';
+}
+
+export interface UnscheduledAction extends BaseChatAction {
+  type: 'unscheduled';
+}
+
+export interface ClearRoutineAction extends BaseChatAction {
+  type: 'clearRoutine';
+}
+
+export interface ResetProjectAction extends BaseChatAction {
+  type: 'resetProject';
+}
+
+export interface LoadPresetAction extends BaseChatAction {
+  type: 'loadPreset';
+  preset: 'university' | 'highschool';
+}
+
+export interface AddRoomAction extends BaseChatAction {
+  type: 'addRoom';
+  name: string;
+  roomType: 'Theory' | 'Lab' | 'Tutorial' | 'Auditorium' | 'Other';
+  capacity: number;
+}
+
+export interface AddTeacherAction extends BaseChatAction {
+  type: 'addTeacher';
+  name: string;
+  priority: number;
+}
+
+export interface AddCourseAction extends BaseChatAction {
+  type: 'addCourse';
+  code: string;
+  title: string;
+  teacherId: string;
+  roomId: string;
+  batchId: string;
+  courseType: 'theory' | 'lab' | 'tutorial' | 'project' | 'other';
+  sessionsPerWeek: number;
+  durationSlots: number;
+}
+
+export type ChatAction =
+  | UnknownAction
+  | HelpAction
+  | GenerateRoutineAction
+  | UnscheduledAction
+  | ClearRoutineAction
+  | ResetProjectAction
+  | LoadPresetAction
+  | AddRoomAction
+  | AddTeacherAction
+  | AddCourseAction;
